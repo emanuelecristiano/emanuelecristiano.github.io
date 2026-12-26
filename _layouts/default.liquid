@@ -3,31 +3,75 @@
   <head>
     {% include head.liquid %}
     <style>
-      /* Sfondo globale fisso */
+      /* Sfondo globale fisso con leggera velatura per la leggibilità */
       body {
-        background-image: url('{{ "/assets/img/website_screen.png" | relative_url }}') !important;
+        background-image: linear-gradient(rgba(10, 15, 28, 0.55), rgba(10, 15, 28, 0.72)),
+                          url('{{ "/assets/img/website_screen.png" | relative_url }}') !important;
         background-size: cover !important;
         background-position: center center !important;
         background-attachment: fixed !important;
         background-repeat: no-repeat !important;
+        color: #f8fafc !important;
       }
 
-      /* Riquadro centrale semitrasparente (Tema Chiaro) */
-      main, .container[role="main"] {
-        background-color: rgba(255, 255, 255, 0.88) !important;
-        backdrop-filter: blur(8px);
-        padding: 2.5rem !important;
-        border-radius: 20px;
-        margin-top: 2rem;
-        margin-bottom: 2rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      /* Rimuove ogni rettangolo/riquadro dietro i contenuti */
+      main, .container[role="main"], .post, .navbar, footer {
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        border: none !important;
       }
 
-      /* Riquadro centrale semitrasparente (Tema Scuro) */
-      html[data-theme="dark"] main,
-      html[data-theme="dark"] .container[role="main"] {
-        background-color: rgba(11, 17, 32, 0.85) !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      /* Respiro e spaziatura essenziale per i testi */
+      main.container {
+        max-width: 960px !important;
+        padding-top: 4rem !important;
+        padding-bottom: 5rem !important;
+        line-height: 1.75 !important;
+      }
+
+      /* Testi e titoli chiari direttamente sullo sfondo */
+      h1, h2, h3, h4, p, li, span, .navbar-brand, .nav-link {
+        color: #f8fafc !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+      }
+
+      h1 {
+        font-size: 3rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem !important;
+      }
+
+      .subtitle, .desc {
+        font-size: 1.15rem !important;
+        color: #cbd5e1 !important;
+        margin-bottom: 2.5rem !important;
+      }
+
+      p {
+        font-size: 1.08rem !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      /* Link essenziali e luminosi */
+      a {
+        color: #38bdf8 !important;
+        text-decoration: none !important;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+        transition: all 0.2s ease;
+      }
+
+      a:hover {
+        color: #7dd3fc !important;
+        border-bottom-color: #7dd3fc;
+      }
+
+      /* Foto profilo pulita senza bordi ingombranti */
+      .profile img {
+        border-radius: 16px !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
       }
     </style>
   </head>
