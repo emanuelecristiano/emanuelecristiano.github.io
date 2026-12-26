@@ -137,7 +137,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: al-folio # blog_name will be displayed in your blog page
-blog_description: a simple whitespace theme for academics
+blog_description: Exploring life at the extremes. Check out my profile.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
