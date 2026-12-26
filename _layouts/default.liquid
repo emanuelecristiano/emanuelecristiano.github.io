@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+    <style>
+      /* Sfondo globale fisso */
+      body {
+        background-image: url('{{ "/assets/img/website_screen.png" | relative_url }}') !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+        background-repeat: no-repeat !important;
+      }
+
+      /* Riquadro centrale semitrasparente (Tema Chiaro) */
+      main, .container[role="main"] {
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        backdrop-filter: blur(8px);
+        padding: 2.5rem !important;
+        border-radius: 20px;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Riquadro centrale semitrasparente (Tema Scuro) */
+      html[data-theme="dark"] main,
+      html[data-theme="dark"] .container[role="main"] {
+        background-color: rgba(11, 17, 32, 0.85) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    {% include header.liquid %}
+
+    <main class="container mt-5" role="main">
+      {{ content }}
+    </main>
+
+    {% include footer.liquid %}
+    {% include scripts.liquid %}
+  </body>
+</html>
