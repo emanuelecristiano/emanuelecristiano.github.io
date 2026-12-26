@@ -1,0 +1,26 @@
+/* Immagine di sfondo fissa a tutta pagina */
+body {
+  background-image: url('/assets/img/website_screen.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Riquadro centrale semitrasparente per leggere bene i testi (Tema Chiaro) */
+.container[role="main"], .post {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(8px);
+  padding: 2.5rem !important;
+  border-radius: 20px;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Riquadro centrale semitrasparente (Tema Scuro) */
+html[data-theme="dark"] .container[role="main"],
+html[data-theme="dark"] .post {
+  background-color: rgba(11, 17, 32, 0.85) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
