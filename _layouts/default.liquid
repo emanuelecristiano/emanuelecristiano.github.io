@@ -14,13 +14,26 @@
         color: #f8fafc !important;
       }
 
-      /* Rimuove ogni rettangolo/riquadro dietro i contenuti */
-      main, .container[role="main"], .post, .navbar, footer {
+      /* Rimuove ogni rettangolo/riquadro dietro i contenuti e la linea sotto il menu */
+      header, nav, #navbar, .navbar, main, .container[role="main"], .post, footer, .sticky-bottom {
         background: transparent !important;
         background-color: transparent !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         border: none !important;
+        border-bottom: none !important;
+        border-top: none !important;
+      }
+
+      /* Nasconde il doppio "About" (il titolo-logo a sinistra) */
+      .navbar-brand {
+        display: none !important;
+      }
+
+      /* Rimuove la sottolineatura blu dai link del menu e del footer */
+      header a, nav a, #navbar a, footer a {
+        border-bottom: none !important;
+        text-decoration: none !important;
       }
 
       /* Respiro e spaziatura essenziale per i testi */
@@ -32,7 +45,7 @@
       }
 
       /* Testi e titoli chiari direttamente sullo sfondo */
-      h1, h2, h3, h4, p, li, span, .navbar-brand, .nav-link {
+      h1, h2, h3, h4, p, li, span, .nav-link {
         color: #f8fafc !important;
         text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
       }
@@ -55,15 +68,15 @@
         margin-bottom: 1.5rem !important;
       }
 
-      /* Link essenziali e luminosi */
-      a {
+      /* Link essenziali e luminosi solo nel corpo della pagina */
+      main a {
         color: #38bdf8 !important;
         text-decoration: none !important;
         border-bottom: 1px solid rgba(56, 189, 248, 0.4);
         transition: all 0.2s ease;
       }
 
-      a:hover {
+      main a:hover {
         color: #7dd3fc !important;
         border-bottom-color: #7dd3fc;
       }
