@@ -17,6 +17,22 @@
         background-repeat: no-repeat !important;
       }
 
+      /* Pannello vetro scuro semitrasparente attivo sia su PC sia su telefono */
+      .container[role="main"] {
+        background-color: rgba(12, 16, 24, 0.72) !important;
+        backdrop-filter: blur(5px) !important;
+        -webkit-backdrop-filter: blur(5px) !important;
+        border-radius: 16px !important;
+        padding: 2.2rem !important;
+        margin-bottom: 2.5rem !important;
+      }
+
+      .navbar, footer {
+        background-color: rgba(12, 16, 24, 0.78) !important;
+        backdrop-filter: blur(5px) !important;
+        -webkit-backdrop-filter: blur(5px) !important;
+      }
+
       body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
         color: #ffffff !important;
         text-shadow:
@@ -31,42 +47,38 @@
         color: #ffd54f !important;
       }
 
-      /* SOLO SU PC: pannello vetro scuro trasparente dietro i testi per farli risaltare */
-      @media (min-width: 769px) {
-        .container[role="main"] {
-          background-color: rgba(12, 16, 24, 0.72) !important;
-          backdrop-filter: blur(5px) !important;
-          -webkit-backdrop-filter: blur(5px) !important;
-          border-radius: 16px !important;
-          padding: 2.2rem !important;
-          margin-bottom: 2.5rem !important;
-        }
-
-        .navbar, footer {
-          background-color: rgba(12, 16, 24, 0.75) !important;
-          backdrop-filter: blur(5px) !important;
-        }
-      }
-
-      /* SOLO SU TELEFONO: resta esattamente come lo vedi ora */
+      /* Adattamento specifico per schermi smartphone */
       @media (max-width: 768px) {
         body {
           background-attachment: scroll !important;
           background-position: top center !important;
         }
 
-        .navbar, footer {
-          background-color: transparent !important;
-          backdrop-filter: none !important;
+        .container[role="main"] {
+          padding: 1.25rem !important;
+          margin-left: 0.75rem !important;
+          margin-right: 0.75rem !important;
+          border-radius: 12px !important;
         }
 
         .navbar-collapse {
-          background-color: rgba(12, 16, 24, 0.92) !important;
+          background-color: rgba(12, 16, 24, 0.94) !important;
           padding: 1rem !important;
           border-radius: 12px !important;
         }
       }
-    </style> </head> <body> <p> /* Animazione a comparsa morbida durante lo scorrimento */ .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease-out, transform 0.75s ease-out; } .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); } </p> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Emanuele</span> Cristiano </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Research Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading-list/">Reading List </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">a post with TikZJax</h1> <p class="post-meta"> Created on December 12, 2023 </p> <p class="post-tags"> <a href="/blog/2023"> <i class="fa-solid fa-calendar fa-sm"></i> 2023 </a>   ·   <a href="/blog/tag/formatting"> <i class="fa-solid fa-hashtag fa-sm"></i> formatting</a>   <a href="/blog/tag/diagrams"> <i class="fa-solid fa-hashtag fa-sm"></i> diagrams</a>   ·   <a href="/blog/category/sample-posts"> <i class="fa-solid fa-tag fa-sm"></i> sample-posts</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>This is an example post with TikZ code. TikZJax converts script tags (containing TikZ code) into SVGs.</p> <script type="text/tikz">
+
+      /* Animazione a comparsa morbida durante lo scorrimento */
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+      }
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Emanuele</span> Cristiano </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Research Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading-list/">Reading List </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">a post with TikZJax</h1> <p class="post-meta"> Created on December 12, 2023 </p> <p class="post-tags"> <a href="/blog/2023"> <i class="fa-solid fa-calendar fa-sm"></i> 2023 </a>   ·   <a href="/blog/tag/formatting"> <i class="fa-solid fa-hashtag fa-sm"></i> formatting</a>   <a href="/blog/tag/diagrams"> <i class="fa-solid fa-hashtag fa-sm"></i> diagrams</a>   ·   <a href="/blog/category/sample-posts"> <i class="fa-solid fa-tag fa-sm"></i> sample-posts</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>This is an example post with TikZ code. TikZJax converts script tags (containing TikZ code) into SVGs.</p> <script type="text/tikz">
 \begin{document}
     \begin{tikzpicture}
         \draw[red,fill=black!60!red] (0,0) circle [radius=1.5];
@@ -82,7 +94,6 @@
     addBackToTop();
   </script> <script>
       document.addEventListener("DOMContentLoaded", function () {
-        // Applica l'effetto a tutte le sezioni di Research Themes, CV e alle singole pubblicazioni
         const targets = document.querySelectorAll("section, .publications ol.bibliography > li");
         targets.forEach((el) => el.classList.add("reveal-on-scroll"));
 

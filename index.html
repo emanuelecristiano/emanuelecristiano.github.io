@@ -17,6 +17,22 @@
         background-repeat: no-repeat !important;
       }
 
+      /* Pannello vetro scuro semitrasparente attivo sia su PC sia su telefono */
+      .container[role="main"] {
+        background-color: rgba(12, 16, 24, 0.72) !important;
+        backdrop-filter: blur(5px) !important;
+        -webkit-backdrop-filter: blur(5px) !important;
+        border-radius: 16px !important;
+        padding: 2.2rem !important;
+        margin-bottom: 2.5rem !important;
+      }
+
+      .navbar, footer {
+        background-color: rgba(12, 16, 24, 0.78) !important;
+        backdrop-filter: blur(5px) !important;
+        -webkit-backdrop-filter: blur(5px) !important;
+      }
+
       body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
         color: #ffffff !important;
         text-shadow:
@@ -31,42 +47,38 @@
         color: #ffd54f !important;
       }
 
-      /* SOLO SU PC: pannello vetro scuro trasparente dietro i testi per farli risaltare */
-      @media (min-width: 769px) {
-        .container[role="main"] {
-          background-color: rgba(12, 16, 24, 0.72) !important;
-          backdrop-filter: blur(5px) !important;
-          -webkit-backdrop-filter: blur(5px) !important;
-          border-radius: 16px !important;
-          padding: 2.2rem !important;
-          margin-bottom: 2.5rem !important;
-        }
-
-        .navbar, footer {
-          background-color: rgba(12, 16, 24, 0.75) !important;
-          backdrop-filter: blur(5px) !important;
-        }
-      }
-
-      /* SOLO SU TELEFONO: resta esattamente come lo vedi ora */
+      /* Adattamento specifico per schermi smartphone */
       @media (max-width: 768px) {
         body {
           background-attachment: scroll !important;
           background-position: top center !important;
         }
 
-        .navbar, footer {
-          background-color: transparent !important;
-          backdrop-filter: none !important;
+        .container[role="main"] {
+          padding: 1.25rem !important;
+          margin-left: 0.75rem !important;
+          margin-right: 0.75rem !important;
+          border-radius: 12px !important;
         }
 
         .navbar-collapse {
-          background-color: rgba(12, 16, 24, 0.92) !important;
+          background-color: rgba(12, 16, 24, 0.94) !important;
           padding: 1rem !important;
           border-radius: 12px !important;
         }
       }
-    </style> </head> <body> <p> /* Animazione a comparsa morbida durante lo scorrimento */ .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease-out, transform 0.75s ease-out; } .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); } </p> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">About <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Research Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading-list/">Reading List </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> <span class="font-weight-bold">Emanuele</span> Cristiano </h1> <p class="desc">Per terras ignotas, sub caelis remotis...</p> </header> <article> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/emanuele-480.webp 480w,/assets/img/emanuele-800.webp 800w,/assets/img/emanuele-1400.webp 1400w," type="image/webp" sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw"> <img src="/assets/img/emanuele.jpg?v=3d8e648342e1d8e4aabc97ae2b88d372" class="img-fluid z-depth-1 rounded-circle" width="100%" height="auto" alt="emanuele.jpg" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="more-info"> <p>Reach me out at 957075@stud.unive.it</p> <p></p> <p></p> </div> </div> <div class="clearfix"> <p>I am a PhD student on the Polar Sciences programme at Ca’ Foscari University of Venice, in partnership with the University of Naples Federico II, where I carry out my research. The aim of my project is to unravel the biogeochemical cycle of hydrogen in polar environments, in order to fill the existing gap in the literature regarding the role that microorganisms play in regulating the sources and sinks of this cycle and their impact on ecosystems in a rapidly changing planet.</p> <p>My other areas of research include studies on the origin of life, focusing on the emergence of the genetic code and the earliest mechanisms of translation.</p> </div> <h2> <a href="/publications/" style="color: inherit">selected publications</a> </h2> <div class="publications"> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> </div> <div id="refId0" class="col-sm-8"> <div class="title">Phosphorus abundances and multi-element co-enrichment in nearby FGK stars</div> <div class="author"> Esposito, Dario, Covone, Giovanni, Giovannelli, Donato, and <span class="more-authors" title="click to view 9 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '9 more authors' ? ' Manini, Paola, Magliano, Christian, Inno, Laura, Cacciapuoti, Luca, Rivilla, Víctor M., Saggese, Vito, Testi, Leonardo, Cristiano, Emanuele, Tonietti, Luca' : '9 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">9 more authors</span> </div> <div class="periodical"> <em>A&amp;A</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1051/0004-6361/202659446" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">refId0</span><span class="p">,</span>
+
+      /* Animazione a comparsa morbida durante lo scorrimento */
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+      }
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">About <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Research Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading-list/">Reading List </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> <span class="font-weight-bold">Emanuele</span> Cristiano </h1> <p class="desc">Per terras ignotas, sub caelis remotis...</p> </header> <article> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/emanuele-480.webp 480w,/assets/img/emanuele-800.webp 800w,/assets/img/emanuele-1400.webp 1400w," type="image/webp" sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw"> <img src="/assets/img/emanuele.jpg?v=3d8e648342e1d8e4aabc97ae2b88d372" class="img-fluid z-depth-1 rounded-circle" width="100%" height="auto" alt="emanuele.jpg" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="more-info"> <p>Reach me out at 957075@stud.unive.it</p> <p></p> <p></p> </div> </div> <div class="clearfix"> <p>I am a PhD student on the Polar Sciences programme at Ca’ Foscari University of Venice, in partnership with the University of Naples Federico II, where I carry out my research. The aim of my project is to unravel the biogeochemical cycle of hydrogen in polar environments, in order to fill the existing gap in the literature regarding the role that microorganisms play in regulating the sources and sinks of this cycle and their impact on ecosystems in a rapidly changing planet.</p> <p>My other areas of research include studies on the origin of life, focusing on the emergence of the genetic code and the earliest mechanisms of translation.</p> </div> <h2> <a href="/publications/" style="color: inherit">selected publications</a> </h2> <div class="publications"> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> </div> <div id="refId0" class="col-sm-8"> <div class="title">Phosphorus abundances and multi-element co-enrichment in nearby FGK stars</div> <div class="author"> Esposito, Dario, Covone, Giovanni, Giovannelli, Donato, and <span class="more-authors" title="click to view 9 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '9 more authors' ? ' Manini, Paola, Magliano, Christian, Inno, Laura, Cacciapuoti, Luca, Rivilla, Víctor M., Saggese, Vito, Testi, Leonardo, Cristiano, Emanuele, Tonietti, Luca' : '9 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">9 more authors</span> </div> <div class="periodical"> <em>A&amp;A</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1051/0004-6361/202659446" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">refId0</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{{Esposito, Dario} and {Covone, Giovanni} and {Giovannelli, Donato} and {Manini, Paola} and {Magliano, Christian} and {Inno, Laura} and {Cacciapuoti, Luca} and {Rivilla, Víctor M.} and {Saggese, Vito} and {Testi, Leonardo} and {Cristiano, Emanuele} and {Tonietti, Luca}}</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{Phosphorus abundances and multi-element co-enrichment in nearby FGK stars}</span><span class="p">,</span>
   <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1051/0004-6361/202659446}</span><span class="p">,</span>
@@ -83,7 +95,6 @@
     addBackToTop();
   </script> <script>
       document.addEventListener("DOMContentLoaded", function () {
-        // Applica l'effetto a tutte le sezioni di Research Themes, CV e alle singole pubblicazioni
         const targets = document.querySelectorAll("section, .publications ol.bibliography > li");
         targets.forEach((el) => el.classList.add("reveal-on-scroll"));
 
