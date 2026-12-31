@@ -2,22 +2,47 @@
 <html lang="{{ site.lang }}">
   <head>
     {% include head.liquid %}
-    <style>
+   <style>
   html {
     scroll-behavior: smooth !important;
   }
 
+  /* Sfondo fisso su desktop con velatura base */
   body {
     background-image: url('/assets/img/webscreen.png') !important;
     background-size: cover !important;
     background-position: center center !important;
     background-attachment: fixed !important;
     background-repeat: no-repeat !important;
+    min-height: 100vh !important;
+  }
+
+  /* Correzione specifica per smartphone e tablet (iOS/Android) */
+  @media (max-width: 768px) {
+    body {
+      background-attachment: scroll !important;
+      background-position: top center !important;
+    }
+
+    main, .container[role="main"], .post {
+      padding: 1.25rem !important;
+      margin-top: 0.75rem !important;
+      margin-bottom: 1.5rem !important;
+      border-radius: 12px !important;
+    }
+
+    h1 {
+      font-size: 1.75rem !important;
+    }
+
+    h2 {
+      font-size: 1.35rem !important;
+    }
   }
 
   /* Pannello vetro scuro semitrasparente dietro il contenuto principale */
   main, .container[role="main"], .post {
-    background-color: rgba(12, 16, 24, 0.72) !important;
+    background-color: rgba(12, 16, 24, 0.75) !important;
     backdrop-filter: blur(6px) !important;
     -webkit-backdrop-filter: blur(6px) !important;
     border-radius: 16px !important;
@@ -27,8 +52,16 @@
   }
 
   .navbar, footer {
-    background-color: rgba(12, 16, 24, 0.72) !important;
+    background-color: rgba(12, 16, 24, 0.78) !important;
     backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+
+  /* Menu a tendina su smartphone leggibile quando apri l'icona hamburger */
+  .navbar-collapse {
+    background-color: rgba(12, 16, 24, 0.92) !important;
+    padding: 1rem !important;
+    border-radius: 12px !important;
   }
 
   body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
@@ -40,21 +73,6 @@
     color: #ffd54f !important;
   }
 </style>
-
-  </head>
-
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    {% include header.liquid %}
-
-    <main class="container mt-5" role="main">
-      {{ content }}
-    </main>
-
-    {% include footer.liquid %}
-    {% include scripts.liquid %}
-  </body>
-
-<style>
   html {
     scroll-behavior: smooth !important;
   }
