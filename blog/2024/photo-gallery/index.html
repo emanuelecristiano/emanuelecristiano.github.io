@@ -103,4 +103,49 @@
   photoswipe.init();
 </script> <script defer src="https://cdn.jsdelivr.net/npm/spotlight.js@0.7.8/dist/spotlight.bundle.min.js" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/venobox@2.1.8/dist/venobox.min.js" integrity="sha256-LsGXHsHMMmTcz3KqTaWvLv6ome+7pRiic2LPnzTfiSo=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/venobox-setup.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
     addBackToTop();
-  </script> </body> </html>
+  </script> </body> <style>
+  html {
+    scroll-behavior: smooth !important;
+  }
+
+  body {
+    background-image: url('/assets/img/webscreen.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Velo scuro uniforme al 60% sopra l'immagine di sfondo */
+  body::before {
+    content: "" !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.60) !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+  }
+
+  .navbar, footer {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Testo bianco nitido + contorno nero netto su tutto il sito */
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
+    color: #ffffff !important;
+    text-shadow:
+      -1.2px -1.2px 0 #000000,
+       1.2px -1.2px 0 #000000,
+      -1.2px  1.2px 0 #000000,
+       1.2px  1.2px 0 #000000,
+       0px    2px   5px #000000 !important;
+  }
+
+  a:hover, .navbar a:hover {
+    color: #ffd54f !important;
+  }
+</style> </html>
