@@ -1,38 +1,19 @@
-/* Scorrimento fluido tra le sezioni */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Immagine di sfondo fissa con velatura scura al 35% per migliorare la leggibilità */
 body {
-  background-image: 
-    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-    url('/assets/img/website_screen.png') !important;
+  background-image: url('/assets/img/website_screen.png') !important;
   background-size: cover !important;
   background-position: center center !important;
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
 
-/* Rende trasparenti navbar e footer */
-.navbar, footer {
-  background-color: transparent !important;
-  backdrop-filter: none !important;
+.post {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+  padding: 2rem !important;
+  border-radius: 16px !important;
 }
 
-/* Bordo nero netto + leggera ombra attorno a tutte le scritte */
-body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, footer, .navbar a, .desc, .post-title, .post-description {
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, em, strong, footer, .navbar a {
   color: #ffffff !important;
-  text-shadow:
-    -1.2px -1.2px 0 #000000,
-     1.2px -1.2px 0 #000000,
-    -1.2px  1.2px 0 #000000,
-     1.2px  1.2px 0 #000000,
-     0px    2px   6px rgba(0, 0, 0, 0.95) !important;
-}
-
-/* Evidenziazione dei link al passaggio del mouse */
-a:hover, .navbar a:hover {
-  color: #ffd54f !important;
+  text-shadow: 0 2px 4px #000000 !important;
 }
 
