@@ -5,90 +5,43 @@
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8C%8D&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://emanuelecristiano.github.io/cv/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> <style>
-      /* Sfondo globale fisso con leggera velatura per la leggibilità */
-      body {
-        background-image: linear-gradient(rgba(10, 15, 28, 0.55), rgba(10, 15, 28, 0.72)),
-                          url('/assets/img/webscreen.png') !important;
-        background-size: cover !important;
-        background-position: center center !important;
-        background-attachment: fixed !important;
-        background-repeat: no-repeat !important;
-        color: #f8fafc !important;
-      }
+  html {
+    scroll-behavior: smooth !important;
+  }
 
-      /* Rimuove ogni rettangolo/riquadro dietro i contenuti e la linea sotto il menu */
-      header, nav, #navbar, .navbar, main, .container[role="main"], .post, footer, .sticky-bottom {
-        background: transparent !important;
-        background-color: transparent !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        border: none !important;
-        border-bottom: none !important;
-        border-top: none !important;
-      }
+  body {
+    background-image: url('/assets/img/webscreen.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+  }
 
-      /* Nasconde il doppio "About" (il titolo-logo a sinistra) */
-      .navbar-brand {
-        display: none !important;
-      }
+  /* Pannello vetro scuro semitrasparente dietro il contenuto principale */
+  main, .container[role="main"], .post {
+    background-color: rgba(12, 16, 24, 0.72) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 2rem !important;
+  }
 
-      /* Rimuove la sottolineatura blu dai link del menu e del footer */
-      header a, nav a, #navbar a, footer a {
-        border-bottom: none !important;
-        text-decoration: none !important;
-      }
+  .navbar, footer {
+    background-color: rgba(12, 16, 24, 0.72) !important;
+    backdrop-filter: blur(6px) !important;
+  }
 
-      /* Respiro e spaziatura essenziale per i testi */
-      main.container {
-        max-width: 960px !important;
-        padding-top: 4rem !important;
-        padding-bottom: 5rem !important;
-        line-height: 1.75 !important;
-      }
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
+    color: #ffffff !important;
+    text-shadow: none !important;
+  }
 
-      /* Testi e titoli chiari direttamente sullo sfondo */
-      h1, h2, h3, h4, p, li, span, .nav-link {
-        color: #f8fafc !important;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
-      }
-
-      h1 {
-        font-size: 3rem !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.75rem !important;
-      }
-
-      .subtitle, .desc {
-        font-size: 1.15rem !important;
-        color: #cbd5e1 !important;
-        margin-bottom: 2.5rem !important;
-      }
-
-      p {
-        font-size: 1.08rem !important;
-        margin-bottom: 1.5rem !important;
-      }
-
-      /* Link essenziali e luminosi solo nel corpo della pagina */
-      main a {
-        color: #38bdf8 !important;
-        text-decoration: none !important;
-        border-bottom: 1px solid rgba(56, 189, 248, 0.4);
-        transition: all 0.2s ease;
-      }
-
-      main a:hover {
-        color: #7dd3fc !important;
-        border-bottom-color: #7dd3fc;
-      }
-
-      /* Foto profilo pulita senza bordi ingombranti */
-      .profile img {
-        border-radius: 16px !important;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
-      }
-    </style> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Emanuele</span> Cristiano </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Research Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/cv/">CV <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading-list/">Reading List </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <main class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">CV</h1> <p class="post-description"></p> </header> <article> <div class="mb-5"> <strong>Sections:</strong> <a href="#education" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Education &amp; Training</a> • <a href="#publications" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Publications</a> • <a href="#skills" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Technical Skills</a> • <a href="#volunteering" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Activities &amp; Languages</a> </div> <hr style="border-color: rgba(255,255,255,0.4);"> <section id="education" class="row my-5"> <div class="col-md-4 mb-3"> <h2 style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Education &amp; Training</h2> </div> <div class="col-md-8"> <ul class="list-unstyled"> <li class="mb-4"> <strong>Current</strong> – <strong>PhD Student in Polar Sciences</strong>, Ca’ Foscari University of Venice, in partnership with the University of Naples Federico II, Italy.<br> <em>Research focus:</em> Biogeochemical cycle of hydrogen in polar environments and microbial regulation of sources and sinks. </li> <li class="mb-4"> <strong>Current</strong> – <strong>2nd Level Master in Bioeconomy in the Circular Economy (BIOCIRCE)</strong>, University of Naples Federico II, Italy (60 ECTS).<br> <em>Internship:</em> Prof. Donato Giovannelli’s Laboratory – DNA extraction from extreme environmental samples (polar, hydrothermal, mud volcanoes) using DNA-binding matrices (PowerSoil kits) and phenol-chloroform-isoamyl alcohol protocols; metagenomic analyses via the Geomosaic pipeline (functional/taxonomic annotations, 16S rRNA sequencing). </li> <li class="mb-4"> <strong>Dec 2024</strong> – <strong>M.Sc. in Biology of Extreme Environments (Curriculum in Astrobiology)</strong>, University of Naples Federico II, Italy. Graduated <em>Cum Laude</em> (120 ECTS).<br> <em>Thesis:</em> “Tracing the spatial distribution of complex organic molecules towards the star-forming region W51”.<br> <em>Expertise:</em> Radio astronomy data cubes analysis (ALMA / MADCUBA), spectroscopic modeling, rotational diagrams, single-pixel gas distribution, RNA-seq analysis, microbiology and biochemistry of extreme environments, astrochemistry, and origin of life studies. </li> <li class="mb-4"> <strong>Sep 2022</strong> – <strong>B.Sc. in Biotechnology for Health</strong>, University of Naples Federico II, Naples, Italy (180 ECTS).<br> <em>Thesis:</em> “Analysis of the biological activity of aptamer G-quadruplex MS3 and its analogues in Huntington's Disease”.<br> <em>Expertise:</em> Cell and molecular biology, microbiology, biochemistry, immunology, bioinformatics (EMBOSS, FASTA, BLAST, Clustal, PSI-BLAST, Ensembl), and immunofluorescence image analysis (ImageJ). </li> </ul> </div> </section> <hr style="border-color: rgba(255,255,255,0.4);"> <section id="publications" class="row my-5"> <div class="col-md-4 mb-3"> <h2 style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Publications</h2> </div> <div class="col-md-8 publications"> <h2 class="bibliography">2026</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> </div> <div id="refId0" class="col-sm-8"> <div class="title">Phosphorus abundances and multi-element co-enrichment in nearby FGK stars</div> <div class="author"> Esposito, Dario, Covone, Giovanni, Giovannelli, Donato, and <span class="more-authors" title="click to view 9 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '9 more authors' ? ' Manini, Paola, Magliano, Christian, Inno, Laura, Cacciapuoti, Luca, Rivilla, Víctor M., Saggese, Vito, Testi, Leonardo, Cristiano, Emanuele, Tonietti, Luca' : '9 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">9 more authors</span> </div> <div class="periodical"> <em>A&amp;A</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1051/0004-6361/202659446" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">refId0</span><span class="p">,</span>
+  a:hover, .navbar a:hover {
+    color: #ffd54f !important;
+  }
+</style> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Emanuele</span> Cristiano </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Research Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/cv/">CV <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading-list/">Reading List </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <main class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">CV</h1> <p class="post-description"></p> </header> <article> <div class="mb-5"> <strong>Sections:</strong> <a href="#education" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Education &amp; Training</a> • <a href="#publications" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Publications</a> • <a href="#skills" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Technical Skills</a> • <a href="#volunteering" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Activities &amp; Languages</a> </div> <hr style="border-color: rgba(255,255,255,0.4);"> <section id="education" class="row my-5"> <div class="col-md-4 mb-3"> <h2 style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Education &amp; Training</h2> </div> <div class="col-md-8"> <ul class="list-unstyled"> <li class="mb-4"> <strong>Current</strong> – <strong>PhD Student in Polar Sciences</strong>, Ca’ Foscari University of Venice, in partnership with the University of Naples Federico II, Italy.<br> <em>Research focus:</em> Biogeochemical cycle of hydrogen in polar environments and microbial regulation of sources and sinks. </li> <li class="mb-4"> <strong>Current</strong> – <strong>2nd Level Master in Bioeconomy in the Circular Economy (BIOCIRCE)</strong>, University of Naples Federico II, Italy (60 ECTS).<br> <em>Internship:</em> Prof. Donato Giovannelli’s Laboratory – DNA extraction from extreme environmental samples (polar, hydrothermal, mud volcanoes) using DNA-binding matrices (PowerSoil kits) and phenol-chloroform-isoamyl alcohol protocols; metagenomic analyses via the Geomosaic pipeline (functional/taxonomic annotations, 16S rRNA sequencing). </li> <li class="mb-4"> <strong>Dec 2024</strong> – <strong>M.Sc. in Biology of Extreme Environments (Curriculum in Astrobiology)</strong>, University of Naples Federico II, Italy. Graduated <em>Cum Laude</em> (120 ECTS).<br> <em>Thesis:</em> “Tracing the spatial distribution of complex organic molecules towards the star-forming region W51”.<br> <em>Expertise:</em> Radio astronomy data cubes analysis (ALMA / MADCUBA), spectroscopic modeling, rotational diagrams, single-pixel gas distribution, RNA-seq analysis, microbiology and biochemistry of extreme environments, astrochemistry, and origin of life studies. </li> <li class="mb-4"> <strong>Sep 2022</strong> – <strong>B.Sc. in Biotechnology for Health</strong>, University of Naples Federico II, Naples, Italy (180 ECTS).<br> <em>Thesis:</em> “Analysis of the biological activity of aptamer G-quadruplex MS3 and its analogues in Huntington's Disease”.<br> <em>Expertise:</em> Cell and molecular biology, microbiology, biochemistry, immunology, bioinformatics (EMBOSS, FASTA, BLAST, Clustal, PSI-BLAST, Ensembl), and immunofluorescence image analysis (ImageJ). </li> </ul> </div> </section> <hr style="border-color: rgba(255,255,255,0.4);"> <section id="publications" class="row my-5"> <div class="col-md-4 mb-3"> <h2 style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Publications</h2> </div> <div class="col-md-8 publications"> <h2 class="bibliography">2026</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> </div> <div id="refId0" class="col-sm-8"> <div class="title">Phosphorus abundances and multi-element co-enrichment in nearby FGK stars</div> <div class="author"> Esposito, Dario, Covone, Giovanni, Giovannelli, Donato, and <span class="more-authors" title="click to view 9 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '9 more authors' ? ' Manini, Paola, Magliano, Christian, Inno, Laura, Cacciapuoti, Luca, Rivilla, Víctor M., Saggese, Vito, Testi, Leonardo, Cristiano, Emanuele, Tonietti, Luca' : '9 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">9 more authors</span> </div> <div class="periodical"> <em>A&amp;A</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1051/0004-6361/202659446" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">refId0</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{{Esposito, Dario} and {Covone, Giovanni} and {Giovannelli, Donato} and {Manini, Paola} and {Magliano, Christian} and {Inno, Laura} and {Cacciapuoti, Luca} and {Rivilla, Víctor M.} and {Saggese, Vito} and {Testi, Leonardo} and {Cristiano, Emanuele} and {Tonietti, Luca}}</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{Phosphorus abundances and multi-element co-enrichment in nearby FGK stars}</span><span class="p">,</span>
   <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1051/0004-6361/202659446}</span><span class="p">,</span>
