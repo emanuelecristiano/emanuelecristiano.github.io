@@ -17,11 +17,6 @@
         background-repeat: no-repeat !important;
       }
 
-      .navbar, footer {
-        background-color: transparent !important;
-        backdrop-filter: none !important;
-      }
-
       body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
         color: #ffffff !important;
         text-shadow:
@@ -36,11 +31,33 @@
         color: #ffd54f !important;
       }
 
-      /* Adattamento per smartphone e tablet */
+      /* SOLO SU PC: pannello vetro scuro trasparente dietro i testi per farli risaltare */
+      @media (min-width: 769px) {
+        .container[role="main"] {
+          background-color: rgba(12, 16, 24, 0.72) !important;
+          backdrop-filter: blur(5px) !important;
+          -webkit-backdrop-filter: blur(5px) !important;
+          border-radius: 16px !important;
+          padding: 2.2rem !important;
+          margin-bottom: 2.5rem !important;
+        }
+
+        .navbar, footer {
+          background-color: rgba(12, 16, 24, 0.75) !important;
+          backdrop-filter: blur(5px) !important;
+        }
+      }
+
+      /* SOLO SU TELEFONO: resta esattamente come lo vedi ora */
       @media (max-width: 768px) {
         body {
           background-attachment: scroll !important;
           background-position: top center !important;
+        }
+
+        .navbar, footer {
+          background-color: transparent !important;
+          backdrop-filter: none !important;
         }
 
         .navbar-collapse {
