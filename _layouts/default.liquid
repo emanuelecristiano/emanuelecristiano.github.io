@@ -3,90 +3,44 @@
   <head>
     {% include head.liquid %}
     <style>
-      /* Sfondo globale fisso con leggera velatura per la leggibilità */
-      body {
-        background-image: linear-gradient(rgba(10, 15, 28, 0.55), rgba(10, 15, 28, 0.72)),
-                          url('{{ "/assets/img/webscreen.png" | relative_url }}') !important;
-        background-size: cover !important;
-        background-position: center center !important;
-        background-attachment: fixed !important;
-        background-repeat: no-repeat !important;
-        color: #f8fafc !important;
-      }
+  html {
+    scroll-behavior: smooth !important;
+  }
 
-      /* Rimuove ogni rettangolo/riquadro dietro i contenuti e la linea sotto il menu */
-      header, nav, #navbar, .navbar, main, .container[role="main"], .post, footer, .sticky-bottom {
-        background: transparent !important;
-        background-color: transparent !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        border: none !important;
-        border-bottom: none !important;
-        border-top: none !important;
-      }
+  body {
+    background-image: url('/assets/img/webscreen.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+  }
 
-      /* Nasconde il doppio "About" (il titolo-logo a sinistra) */
-      .navbar-brand {
-        display: none !important;
-      }
+  /* Pannello vetro scuro semitrasparente dietro il contenuto principale */
+  main, .container[role="main"], .post {
+    background-color: rgba(12, 16, 24, 0.72) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 2rem !important;
+  }
 
-      /* Rimuove la sottolineatura blu dai link del menu e del footer */
-      header a, nav a, #navbar a, footer a {
-        border-bottom: none !important;
-        text-decoration: none !important;
-      }
+  .navbar, footer {
+    background-color: rgba(12, 16, 24, 0.72) !important;
+    backdrop-filter: blur(6px) !important;
+  }
 
-      /* Respiro e spaziatura essenziale per i testi */
-      main.container {
-        max-width: 960px !important;
-        padding-top: 4rem !important;
-        padding-bottom: 5rem !important;
-        line-height: 1.75 !important;
-      }
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, em, strong, footer, .navbar a, .desc {
+    color: #ffffff !important;
+    text-shadow: none !important;
+  }
 
-      /* Testi e titoli chiari direttamente sullo sfondo */
-      h1, h2, h3, h4, p, li, span, .nav-link {
-        color: #f8fafc !important;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
-      }
+  a:hover, .navbar a:hover {
+    color: #ffd54f !important;
+  }
+</style>
 
-      h1 {
-        font-size: 3rem !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.75rem !important;
-      }
-
-      .subtitle, .desc {
-        font-size: 1.15rem !important;
-        color: #cbd5e1 !important;
-        margin-bottom: 2.5rem !important;
-      }
-
-      p {
-        font-size: 1.08rem !important;
-        margin-bottom: 1.5rem !important;
-      }
-
-      /* Link essenziali e luminosi solo nel corpo della pagina */
-      main a {
-        color: #38bdf8 !important;
-        text-decoration: none !important;
-        border-bottom: 1px solid rgba(56, 189, 248, 0.4);
-        transition: all 0.2s ease;
-      }
-
-      main a:hover {
-        color: #7dd3fc !important;
-        border-bottom-color: #7dd3fc;
-      }
-
-      /* Foto profilo pulita senza bordi ingombranti */
-      .profile img {
-        border-radius: 16px !important;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
-      }
-    </style>
   </head>
 
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
