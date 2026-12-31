@@ -1,30 +1,38 @@
-/* Immagine di sfondo fissa a tutta pagina */
+/* Scorrimento fluido tra le sezioni */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Immagine di sfondo fissa con velatura scura al 35% per migliorare la leggibilità */
 body {
-  background-image: url('/assets/img/website_screen.png') !important;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url('/assets/img/website_screen.png') !important;
   background-size: cover !important;
   background-position: center center !important;
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
 
-/* Riquadro centrale semitrasparente per leggere bene i testi (Tema Chiaro) */
-.container[role="main"], .post {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(8px);
-  padding: 2.5rem !important;
-  border-radius: 20px;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+/* Rende trasparenti navbar e footer */
+.navbar, footer {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
 }
 
-/* Riquadro centrale semitrasparente (Tema Scuro) */
-html[data-theme="dark"] .container[role="main"],
-html[data-theme="dark"] .post {
-  background-color: rgba(11, 17, 32, 0.85) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+/* Bordo nero netto + leggera ombra attorno a tutte le scritte */
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, footer, .navbar a, .desc, .post-title, .post-description {
+  color: #ffffff !important;
+  text-shadow:
+    -1.2px -1.2px 0 #000000,
+     1.2px -1.2px 0 #000000,
+    -1.2px  1.2px 0 #000000,
+     1.2px  1.2px 0 #000000,
+     0px    2px   6px rgba(0, 0, 0, 0.95) !important;
 }
 
-<style>
-  html { scroll-behavior: smooth; }
-</style>
+/* Evidenziazione dei link al passaggio del mouse */
+a:hover, .navbar a:hover {
+  color: #ffd54f !important;
+}
+
