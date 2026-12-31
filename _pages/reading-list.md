@@ -32,7 +32,4 @@ Hence the twofold paradox.
 
 ---
 
-### **Secondo Libro** — *Nome Autore*
-**Temi:** Scienze planetarie · Esplorazione spaziale
 
-Il tuo commento o spunto di riflessione su questo volume.
