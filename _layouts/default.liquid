@@ -77,6 +77,17 @@
         }
       }
     </style>
+          /* Animazione a comparsa morbida durante lo scorrimento */
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+      }
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
   </head>
 
   <!-- Body -->
@@ -112,5 +123,25 @@
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}
+        <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Applica l'effetto a tutte le sezioni di Research Themes, CV e alle singole pubblicazioni
+        const targets = document.querySelectorAll("section, .publications ol.bibliography > li");
+        targets.forEach((el) => el.classList.add("reveal-on-scroll"));
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        targets.forEach((el) => observer.observe(el));
+      });
+    </script>
   </body>
 </html>
