@@ -9,13 +9,13 @@ nav_order: 4
 <!-- Mini-indice rapido -->
 <div class="mb-5">
   <strong>Sections:</strong>
-  <a href="#education" class="mx-2">Education &amp; Training</a> &bull;
-  <a href="#publications" class="mx-2">Publications</a> &bull;
-  <a href="#skills" class="mx-2">Technical Skills</a> &bull;
-  <a href="#volunteering" class="mx-2">Volunteering &amp; Languages</a>
+  <a href="#education" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Education &amp; Training</a> &bull;
+  <a href="#publications" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Publications</a> &bull;
+  <a href="#skills" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Technical Skills</a> &bull;
+  <a href="#volunteering" class="mx-2" style="color: #ffffff !important; text-decoration: underline;">Activities &amp; Languages</a>
 </div>
 
-<hr style="border-color: rgba(255,255,255,0.3);">
+<hr style="border-color: rgba(255,255,255,0.4);">
 
 <!-- SEZIONE 1: EDUCATION & TRAINING -->
 <section id="education" class="row my-5">
@@ -46,26 +46,19 @@ nav_order: 4
   </div>
 </section>
 
-<hr style="border-color: rgba(255,255,255,0.3);">
+<hr style="border-color: rgba(255,255,255,0.4);">
 
-<!-- SEZIONE 2: PUBLICATIONS -->
+<!-- SEZIONE 2: PUBLICATIONS (collegata automaticamente a _bibliography/papers.bib e ORCID) -->
 <section id="publications" class="row my-5">
   <div class="col-md-4 mb-3">
     <h2 style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Publications</h2>
   </div>
-  <div class="col-md-8">
-    <ul class="list-unstyled">
-      <li class="mb-4">
-        <strong>2025</strong> &ndash; Esposito D., Covone G., Giovannelli D., Manini P., <strong>Cristiano E.</strong>, et al. &ldquo;Habitability and Elemental Abundances: The Case of Phosphorus in Our Galactic Neighborhood.&rdquo; <em>Astronomy &amp; Astrophysics (A&amp;A)</em> (Accepted).
-      </li>
-      <li class="mb-4">
-        <strong>2025</strong> &ndash; Esposito D., Rivilla V. M., Covone G., Manini P., <strong>Cristiano E.</strong>, et al. &ldquo;ALMA Band 1 spectral survey of Orion KL: a new window for discovering interstellar species in star-forming regions.&rdquo; (In preparation).
-      </li>
-    </ul>
+  <div class="col-md-8 publications">
+    {% bibliography %}
   </div>
 </section>
 
-<hr style="border-color: rgba(255,255,255,0.3);">
+<hr style="border-color: rgba(255,255,255,0.4);">
 
 <!-- SEZIONE 3: TECHNICAL SKILLS -->
 <section id="skills" class="row my-5">
@@ -87,7 +80,7 @@ nav_order: 4
   </div>
 </section>
 
-<hr style="border-color: rgba(255,255,255,0.3);">
+<hr style="border-color: rgba(255,255,255,0.4);">
 
 <!-- SEZIONE 4: VOLUNTEERING & LANGUAGES -->
 <section id="volunteering" class="row my-5">
@@ -103,8 +96,5 @@ nav_order: 4
         <strong>Languages:</strong> Italian (Native), English (B2 &ndash; Listening, Reading, Speaking, Writing).
       </li>
     </ul>
-  </div>
-</section>
-
   </div>
 </section>
