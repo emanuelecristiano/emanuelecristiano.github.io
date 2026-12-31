@@ -1,0 +1,38 @@
+name: Sync Google Scholar Publications
+
+on:
+  schedule:
+    # Controlla ogni domenica alle 04:00 UTC
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-publications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install scholarly
+        run: pip install scholarly
+
+      - name: Fetch new publications from Google Scholar
+        run: python bin/sync_scholar_publications.py
+
+      - name: Commit and push updated bibliography
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add _bibliography/papers.bib
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync new publications from Google Scholar"
+            git push
+          fi
