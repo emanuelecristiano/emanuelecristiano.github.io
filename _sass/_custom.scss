@@ -1,19 +1,45 @@
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-image: url('/assets/img/website_screen.png') !important;
+  background-image: url('/assets/img/webscreen.png') !important;
   background-size: cover !important;
   background-position: center center !important;
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
 
-.post {
-  background-color: rgba(0, 0, 0, 0.55) !important;
-  padding: 2rem !important;
-  border-radius: 16px !important;
+/* Velo scuro uniforme su tutta l'immagine di sfondo (0.55 = 55% di velatura) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+  pointer-events: none;
 }
 
-body, h1, h2, h3, h4, h5, h6, p, a, li, span, em, strong, footer, .navbar a {
+/* Rende trasparenti la barra superiore e il footer */
+.navbar, footer {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+}
+
+/* Scritte bianche nitide con contorno nero su tutto il sito */
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, em, strong, footer, .navbar a, .desc {
   color: #ffffff !important;
-  text-shadow: 0 2px 4px #000000 !important;
+  text-shadow:
+    -1px -1px 0 #000000,
+     1px -1px 0 #000000,
+    -1px  1px 0 #000000,
+     1px  1px 0 #000000,
+     0px  2px 4px #000000 !important;
 }
 
+a:hover, .navbar a:hover {
+  color: #ffd54f !important;
+}
